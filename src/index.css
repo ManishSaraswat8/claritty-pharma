@@ -1,0 +1,101 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Space+Grotesk:wght@300..700&family=DM+Sans:wght@100..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+
+  --color-background: #ffffff;
+  --color-foreground: #0b1220;
+  --color-border: #00000012;
+  --color-input: #f4f5f7;
+  --color-primary: #ff5a4f;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #f3f4f8;
+  --color-secondary-foreground: #0b1220;
+  --color-muted: #eef1f4;
+  --color-muted-foreground: #667085;
+  --color-success: #16a34a;
+  --color-success-foreground: #ffffff;
+  --color-accent: #6c5ce7;
+  --color-accent-foreground: #ffffff;
+  --color-destructive: #dc2626;
+  --color-destructive-foreground: #ffffff;
+  --color-warning: #f59e0b;
+  --color-warning-foreground: #0b1220;
+  --color-card: #ffffff;
+  --color-card-foreground: #0b1220;
+  
+  --radius-xl: 12px;
+  --radius-2xl: 18px;
+  --radius-3xl: 24px;
+
+  --color-eyebrow-bg: rgba(255, 255, 255, 0.78);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html, body {
+    @apply bg-background text-foreground font-sans;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  ::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Custom backgrounds and utility classes from the source */
+.page-bg {
+  background:
+    radial-gradient(
+      circle at 20% 0%,
+      rgba(108, 92, 231, 0.08),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 80% 8%,
+      rgba(255, 90, 79, 0.1),
+      transparent 30%
+    ),
+    linear-gradient(180deg, #ffffff 0%, #fafbff 36%, #ffffff 100%);
+}
+
+.eyebrow {
+  @apply inline-flex items-center gap-2 px-3 py-2 bg-[rgba(255,255,255,0.78)] shadow-[0_10px_30px_rgba(11,18,32,0.06)] backdrop-blur-[14px] rounded-full text-primary text-[13px] font-medium whitespace-nowrap;
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(11, 18, 32, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(11, 18, 32, 0.04) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.8),
+    transparent 85%
+  );
+  pointer-events: none;
+}
+
+.glass {
+  @apply bg-white/70 backdrop-blur-md border border-white/20;
+}
+
+.glass-dark {
+  @apply bg-foreground/85 backdrop-blur-md text-white border border-white/10;
+}
